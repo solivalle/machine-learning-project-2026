@@ -1,0 +1,9 @@
+# Datasets descargados
+/house-prices-advanced-regression-techniques/
+/German Traffic Sign Recognition Benchmark/
+/S&P 500 stock data/
+
+# Entorno local y archivos generados
+/.venv/
+.ipynb_checkpoints/
+/mlp_house_prices.pt

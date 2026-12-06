@@ -1,0 +1,48 @@
+# Proyecto final de Introducción a Deep Learning
+
+**Estudiante.** Sergio Rolando Oliva del Valle
+**Carne.** 26005694
+**Usuario de Git.** `solivalle`  
+**Universidad.** Universidad Galileo
+
+El proyecto aplica tres arquitecturas de redes neuronales a problemas con datos tabulares, imágenes y series temporales.
+
+## Modelos y datasets
+
+| Modelo | Tarea | Dataset de Kaggle | Estado |
+| --- | --- | --- | --- |
+| MLP | Predecir el precio de venta de una casa. | [House Prices – Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) | Entrenado y evaluado |
+| CNN | Clasificar una imagen según el tipo de señal de tráfico. | [GTSRB – German Traffic Sign Recognition Benchmark](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign) | Pendiente de implementación |
+| LSTM | Predecir el cierre del siguiente día bursátil a partir del historial de una acción. | [S&P 500 Stock Data](https://www.kaggle.com/datasets/camnugent/sandp500) | Pendiente de implementación |
+
+## MLP para precios de casas
+
+El dataset contiene 1,460 viviendas etiquetadas de Ames, Iowa. El notebook [01_MLP.ipynb](01_MLP.ipynb) usa el 70 % para entrenamiento, el 15 % para validación y el 15 % para prueba. El preprocesamiento se ajusta solo con entrenamiento e incluye imputación, estandarización y codificación *one-hot*.
+
+La red recibe 310 características. Tiene dos capas densas de 64 y 32 neuronas con ReLU y una salida lineal que predice `log1p(SalePrice)`. Sus **22,017 parámetros** se entrenan con Adam y pérdida absoluta en escala logarítmica. Para calcular el MAE en dólares, se convierten las predicciones con `expm1`. [Detalle de la arquitectura y los resultados](01_MLP.md)
+
+| Resultado | MAE |
+| --- | ---: |
+| Validación en la mejor época (90) | USD 17,003.66 |
+| Prueba con 219 viviendas | USD 19,457.85 |
+| Referencia en prueba (mediana de entrenamiento) | USD 55,352.09 |
+
+En esta división, el MLP redujo el MAE de prueba alrededor de un 65 % frente a la referencia. El notebook muestra la distribución de precios, las curvas de pérdida y ejemplos de aciertos y errores. Los casos de mayor error muestran que el MAE promedio puede ocultar desviaciones grandes en viviendas individuales.
+
+## Instalación y ejecución
+
+Desde la carpeta del proyecto, crea un entorno virtual e instala las dependencias del MLP. En macOS o Linux, ejecuta:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install jupyterlab torch pandas scikit-learn matplotlib
+jupyter lab
+```
+
+1. Descarga `train.csv` de Ames Housing desde Kaggle y colócalo en `house-prices-advanced-regression-techniques/train.csv`, bajo la raíz del proyecto.
+2. Abre `01_MLP.ipynb` en JupyterLab y selecciona el kernel de Python del entorno `.venv`.
+3. Ejecuta los pasos 1 a 5 para preparar los datos y entrenar. El paso 5 genera `mlp_house_prices.pt` con los mejores pesos y el historial. Ejecuta los pasos 6 y 7 para evaluar y generar las gráficas.
+4. Si ya tienes el archivo de pesos y reiniciaste el kernel, ejecuta los pasos 1 a 4, la celda **Recargar el modelo entrenado** y los pasos 6 y 7.
+
+Las carpetas con los datasets, el entorno virtual, los respaldos automáticos de Jupyter y el archivo de pesos generado se conservan localmente y están excluidos de Git mediante [`.gitignore`](.gitignore).
