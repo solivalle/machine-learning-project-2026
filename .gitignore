@@ -7,3 +7,5 @@
 /.venv/
 .ipynb_checkpoints/
 /mlp_house_prices.pt
+/cnn_traffic_signs.pt
+/cnn_traffic_signs.pt.tmp

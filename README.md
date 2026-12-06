@@ -12,7 +12,7 @@ El proyecto aplica tres arquitecturas de redes neuronales a problemas con datos 
 | Modelo | Tarea | Dataset de Kaggle | Estado |
 | --- | --- | --- | --- |
 | MLP | Predecir el precio de venta de una casa. | [House Prices – Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) | Entrenado y evaluado |
-| CNN | Clasificar una imagen según el tipo de señal de tráfico. | [GTSRB – German Traffic Sign Recognition Benchmark](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign) | Pendiente de implementación |
+| CNN | Clasificar una imagen según el tipo de señal de tráfico. | [GTSRB – German Traffic Sign Recognition Benchmark](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign) | [Entrenada y evaluada](02_CNN.ipynb) |
 | LSTM | Predecir el cierre del siguiente día bursátil a partir del historial de una acción. | [S&P 500 Stock Data](https://www.kaggle.com/datasets/camnugent/sandp500) | Pendiente de implementación |
 
 ## MLP para precios de casas
@@ -28,6 +28,12 @@ La red recibe 310 características. Tiene dos capas densas de 64 y 32 neuronas c
 | Referencia en prueba (mediana de entrenamiento) | USD 55,352.09 |
 
 En esta división, el MLP redujo el MAE de prueba alrededor de un 65 % frente a la referencia. El notebook muestra la distribución de precios, las curvas de pérdida y ejemplos de aciertos y errores. Los casos de mayor error muestran que el MAE promedio puede ocultar desviaciones grandes en viviendas individuales.
+
+## CNN para señales de tráfico
+
+El notebook [02_CNN.ipynb](02_CNN.ipynb) clasifica imágenes RGB de 32 × 32 en 43 clases. Usa tres bloques convolucionales y separa entrenamiento y validación por secuencia de fotos. Los pesos de la época 11, seleccionados por F1 macro de validación, obtuvieron **93.58 % de exactitud**, **93.07 % de precisión macro**, **90.09 % de recall macro** y **0.9101 de F1 macro** en 12,630 imágenes de prueba. El notebook incluye las curvas, la matriz de confusión y ejemplos de aciertos y errores.
+
+Para reproducir la CNN, coloca el dataset extraído en `German Traffic Sign Recognition Benchmark/` con `Train.csv`, `Test.csv` y sus carpetas de imágenes. Ejecuta los pasos 1 a 5 con el mismo entorno. Si ya tienes `cnn_traffic_signs.pt`, ejecuta los pasos 1 a 3, la celda de recarga y el paso 5.
 
 ## Instalación y ejecución
 
