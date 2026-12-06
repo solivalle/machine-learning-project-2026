@@ -13,7 +13,7 @@ El proyecto aplica tres arquitecturas de redes neuronales a problemas con datos 
 | --- | --- | --- | --- |
 | MLP | Predecir el precio de venta de una casa. | [House Prices – Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) | Entrenado y evaluado |
 | CNN | Clasificar una imagen según el tipo de señal de tráfico. | [GTSRB – German Traffic Sign Recognition Benchmark](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign) | [Entrenada y evaluada](02_CNN.ipynb) |
-| LSTM | Predecir el cierre del siguiente día bursátil a partir del historial de una acción. | [S&P 500 Stock Data](https://www.kaggle.com/datasets/camnugent/sandp500) | Pendiente de implementación |
+| LSTM | Predecir el cierre de Apple en la siguiente sesión a partir de los 30 cierres anteriores. | [S&P 500 Stock Data](https://www.kaggle.com/datasets/camnugent/sandp500) | [Entrenada y evaluada](03_RNN.ipynb) |
 
 ## MLP para precios de casas
 
@@ -34,6 +34,12 @@ En esta división, el MLP redujo el MAE de prueba alrededor de un 65 % frente a 
 El notebook [02_CNN.ipynb](02_CNN.ipynb) clasifica imágenes RGB de 32 × 32 en 43 clases. Usa tres bloques convolucionales y separa entrenamiento y validación por secuencia de fotos. Los pesos de la época 11, seleccionados por F1 macro de validación, obtuvieron **93.58 % de exactitud**, **93.07 % de precisión macro**, **90.09 % de recall macro** y **0.9101 de F1 macro** en 12,630 imágenes de prueba. El notebook incluye las curvas, la matriz de confusión y ejemplos de aciertos y errores.
 
 Para reproducir la CNN, coloca el dataset extraído en `German Traffic Sign Recognition Benchmark/` con `Train.csv`, `Test.csv` y sus carpetas de imágenes. Ejecuta los pasos 1 a 5 con el mismo entorno. Si ya tienes `cnn_traffic_signs.pt`, ejecuta los pasos 1 a 3, la celda de recarga y el paso 5.
+
+## LSTM para precios de cierre de Apple
+
+El notebook [03_RNN.ipynb](03_RNN.ipynb) usa ventanas de 30 cierres de Apple (`AAPL`) para pronosticar la siguiente sesión. La división es cronológica y el escalado se ajusta solo con entrenamiento. El modelo tiene una capa LSTM de 32 unidades y una salida lineal. En las 185 sesiones de prueba obtuvo un **MAE de USD 6.57**, frente a **USD 1.47** de la referencia del último cierre. La comparación muestra que, en este período, repetir el último cierre fue más preciso que usar la LSTM.
+
+Para reproducir la LSTM, conserva la ruta `S&P 500 stock data/individual_stocks_5yr/individual_stocks_5yr/AAPL_data.csv` al extraer el dataset. Ejecuta los pasos 1 a 5 con el mismo entorno. Si ya tienes `lstm_aapl.pt`, ejecuta los pasos 1 a 3, la celda de recarga y el paso 5.
 
 ## Instalación y ejecución
 
