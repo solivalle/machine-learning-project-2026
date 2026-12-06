@@ -58,3 +58,9 @@ jupyter lab
 4. Si ya tienes el archivo de pesos y reiniciaste el kernel, ejecuta los pasos 1 a 4, la celda **Recargar el modelo entrenado** y los pasos 6 y 7.
 
 Las carpetas con los datasets, el entorno virtual, los respaldos automáticos de Jupyter y el archivo de pesos generado se conservan localmente y están excluidos de Git mediante [`.gitignore`](.gitignore).
+
+## Conclusiones y aprendizajes
+
+- **MLP.** Redujo el MAE de prueba alrededor de un 65 % frente a la mediana de entrenamiento. Revisar las predicciones individuales mostró que, aun con esa mejora, algunas viviendas tuvieron errores grandes.
+- **CNN.** Alcanzó un F1 macro de 0.9101. El promedio macro dio el mismo peso a las 43 clases y la matriz de confusión permitió identificar qué pares de señales se confundieron con mayor frecuencia.
+- **LSTM.** Obtuvo un MAE de USD 6.57 frente a USD 1.47 del último cierre observado. La evaluación cronológica y la comparación con esa referencia mostraron que repetir el último cierre fue más preciso durante el período de prueba.
