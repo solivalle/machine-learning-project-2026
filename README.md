@@ -19,7 +19,7 @@ El proyecto aplica tres arquitecturas de redes neuronales a problemas con datos 
 
 El dataset contiene 1,460 viviendas etiquetadas de Ames, Iowa. El notebook [01_MLP.ipynb](01_MLP.ipynb) usa el 70 % para entrenamiento, el 15 % para validación y el 15 % para prueba. El preprocesamiento se ajusta solo con entrenamiento e incluye imputación, estandarización y codificación *one-hot*.
 
-La red recibe 310 características. Tiene dos capas densas de 64 y 32 neuronas con ReLU y una salida lineal que predice `log1p(SalePrice)`. Sus **22,017 parámetros** se entrenan con Adam y pérdida absoluta en escala logarítmica. Para calcular el MAE en dólares, se convierten las predicciones con `expm1`. [Detalle de la arquitectura y los resultados](01_MLP.md)
+La red recibe 310 características. Tiene dos capas densas de 64 y 32 neuronas con ReLU y una salida lineal que predice `log1p(SalePrice)`. Sus **22,017 parámetros** se entrenan con Adam y pérdida absoluta en escala logarítmica. Para calcular el MAE en dólares, se convierten las predicciones con `expm1`. [Detalle de la arquitectura y los resultados](01_MLP.ipynb)
 
 | Resultado | MAE |
 | --- | ---: |
